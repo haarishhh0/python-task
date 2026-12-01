@@ -18,7 +18,6 @@ class Laptop:
 l1 = Laptop("Lenovo", "Intel i7", "16GB", "1TB SSD")
 l1.display()
 
-
 print("--------------------------------")
 
 
@@ -42,7 +41,6 @@ class Product:
 p1 = Product(205, "Smartphone", 10, 25000)
 p1.display()
 
-
 print("--------------------------------")
 
 
@@ -65,3 +63,23 @@ class Movie:
 
 m1 = Movie("Vikram", "Lokesh Kanagaraj", "Tamil", 2022)
 m1.display()
+
+print("--------------------------------")
+
+
+# 4. Rectangle Details
+
+class Rectangle:
+    def __init__(self, length, breadth):
+        self.length = length
+        self.breadth = breadth
+
+    def display(self):
+        print("Rectangle Details")
+        print("Length:", self.length)
+        print("Breadth:", self.breadth)
+        print("Area:", self.length * self.breadth)
+
+
+r1 = Rectangle(10, 5)
+r1.display()
