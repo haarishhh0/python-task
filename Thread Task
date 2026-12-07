@@ -1,0 +1,125 @@
+>> THREAD TASK <<
+
+# TASK 1 - Create three functions for studying, exercising and playing. Execute them using three threads.
+# TASK 2 - Create three threads to simulate downloading three different files.
+
+**********************************************************************************************************************
+
+# TASK 1
+create a new file "task1.py"
+
+CODE:
+
+import threading
+import time
+
+# Function 1 - Studying
+def studying():
+    for i in range(1, 4):
+        print("Studying Python...")
+        time.sleep(1)
+
+
+# Function 2 - Exercising
+def exercising():
+    for i in range(1, 4):
+        print("Doing Exercise...")
+        time.sleep(1)
+
+
+# Function 3 - Playing
+def playing():
+    for i in range(1, 4):
+        print("Playing Games...")
+        time.sleep(1)
+
+
+# Creating three threads
+t1 = threading.Thread(target=studying)
+t2 = threading.Thread(target=exercising)
+t3 = threading.Thread(target=playing)
+
+# Starting three threads
+t1.start()
+t2.start()
+t3.start()
+
+# Waiting for all threads to finish
+t1.join()
+t2.join()
+t3.join()
+
+print("All activities completed!")
+
+# OUTPUT:
+Studying Python...
+Doing Exercise...
+Playing Games...
+Studying Python...
+Playing Games...
+Doing Exercise...
+Playing Games...
+Studying Python...
+Doing Exercise...
+All activities completed!
+
+**********************************************************************************************************************
+
+# TASK 2
+create a new file "task2.py"
+
+CODE:
+
+
+import threading
+import time
+
+# Function to simulate file downloading
+def download_file(filename):
+    print(f"{filename} downloading started...")
+
+    for i in range(1, 4):
+        print(f"{filename}: {i * 33}% completed")
+        time.sleep(1)
+
+    print(f"{filename} downloaded successfully!")
+
+
+# Creating three threads
+t1 = threading.Thread(target=download_file, args=("File1.pdf",))
+t2 = threading.Thread(target=download_file, args=("File2.jpg",))
+t3 = threading.Thread(target=download_file, args=("File3.mp4",))
+
+# Starting three threads
+t1.start()
+t2.start()
+t3.start()
+
+# Waiting for all downloads to finish
+t1.join()
+t2.join()
+t3.join()
+
+print("All files downloaded successfully!")
+
+# OUTPUT:
+File1.pdf downloading started...
+File2.jpg downloading started...
+File3.mp4 downloading started...
+File1.pdf: 33% completed
+File2.jpg: 33% completed
+File3.mp4: 33% completed
+File1.pdf: 66% completed
+File2.jpg: 66% completed
+File3.mp4: 66% completed
+File1.pdf: 99% completed
+File2.jpg: 99% completed
+File3.mp4: 99% completed
+File1.pdf downloaded successfully!
+File2.jpg downloaded successfully!
+File3.mp4 downloaded successfully!
+All files downloaded successfully!
+
+**********************************************************************************************************************
+
+                                        >> COMPLETED 🎊 THAT'S IT <<
